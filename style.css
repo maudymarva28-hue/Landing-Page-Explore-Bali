@@ -1,0 +1,559 @@
+/* ---------------------------------------- */
+/* RESET */
+/* ---------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(to bottom, #E8F5E9, #F9F9F9);
+  color: #2E2E2E;
+  overflow-x: hidden;
+}
+
+/* ---------------------------------------- */
+/* HEADER */
+/* ---------------------------------------- */
+.header {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 60px;
+}
+
+.logo {
+  font-family: "Montserrat", sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #4CAF50, #2E7D32);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+}
+
+.nav-links li {
+  margin-left: 30px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #2E2E2E;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #388E3C;
+}
+
+/* ---------------------------------------- */
+/* HERO */
+/* ---------------------------------------- */
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  background: url("https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1950&q=80") center/cover no-repeat;
+  z-index: 1;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 5;
+  max-width: 700px;
+  pointer-events: auto;
+}
+
+.hero-content h1 {
+  font-family: "Montserrat", sans-serif;
+  font-size: 56px;
+  background: linear-gradient(90deg, #A5D6A7, #4CAF50);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fadeInUp 1.5s ease forwards;
+}
+
+.hero-content p {
+  font-size: 20px;
+  margin: 20px 0;
+  animation: fadeInUp 2s ease forwards;
+}
+
+/* ---------------------------------------- */
+/* BUTTON */
+/* ---------------------------------------- */
+.btn {
+  background: linear-gradient(90deg, #66BB6A, #43A047);
+  color: white;
+  padding: 12px 28px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeSlideUp 1.3s ease forwards;
+  animation-delay: 1.2s;
+}
+
+.btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 15px rgba(67, 160, 71, 0.6);
+}
+
+/* ---------------------------------------- */
+/* ABOUT */
+/* ---------------------------------------- */
+.about {
+  width: 100vw;
+  max-width: none;
+  margin: 0;
+  padding: 60px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  background: linear-gradient(rgba(232,245,233,0.7), rgba(200,230,201,0.7)),
+              url("https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1950&q=80") center/cover no-repeat;
+  flex-wrap: wrap;
+}
+
+.about-content {
+  flex: 1;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.about-content h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1b4d3e;
+  margin-bottom: 20px;
+  text-transform: none;
+}
+
+.about-list {
+  list-style: none;
+  padding: 0;
+  margin: 25px 0;
+}
+
+.about-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 15px;
+  font-family: "Poppins", sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.about-list li i {
+  color: #1b4d3e;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.about-list li span {
+  display: block;
+}
+
+.about-list li span strong {
+  display: inline-block;
+  width: 170px;
+  flex-shrink: 0;
+}
+
+.about img {
+  flex: 1;
+  max-width: 350px;
+  height: auto;
+  border-radius: 18px;
+  object-fit: cover;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* ---------------------------------------- */
+/* CONTACT */
+/* ---------------------------------------- */
+.contact {
+  background: url("https://wallpaperaccess.com/full/5923748.jpg") center/cover no-repeat;
+  padding: 30px 10%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.contact-title {
+  font-family: "Playfair Display", serif;
+  font-size: 2.0rem;
+  color: #1b4d3e;
+  margin-bottom: 50px;
+}
+
+.contact-container {
+  background: #ffffff;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  padding: 20px 40px;
+  max-width: 900px;
+  width: 100%;
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* LEFT SIDE INFO */
+.contact-info {
+  flex: 1 1 40%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  padding-top: 40px;
+}
+
+.contact-info h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 2rem;
+  color: #1b4d3e;
+  margin-bottom: 20px;
+}
+
+.contact-info p {
+  font-family: "Poppins", sans-serif;
+  color: #444;
+  font-size: 1.05rem;
+  margin-bottom: 15px;
+  line-height: 1.7;
+}
+
+.contact-details p {
+  color: #555;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.contact-details i {
+  color: #1b4d3e;
+  font-size: 1rem;
+}
+
+/* RIGHT SIDE FORM */
+.contact-form {
+  flex: 1 1 55%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: #ffffff;
+  border-radius: 15px;
+  padding: 40px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* INPUT GROUPS */
+.input-group {
+  position: relative;
+  flex: 1;
+  background: #f9fdf9;
+  border-radius: 10px;
+  padding: 8px 12px;
+  box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.05);
+}
+
+.input-group i {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  color: #1b4d3e;
+  font-size: 1rem;
+  opacity: 0.7;
+}
+
+.input-group input,
+.input-group textarea {
+  width: 100%;
+  padding: 14px 16px 14px 42px;
+  border: 1px solid #cdddcf;
+  border-radius: 10px;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.95rem;
+  outline: none;
+  transition: 0.3s;
+}
+
+.input-group textarea {
+  padding-top: 16px;
+  resize: none;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+  border-color: #1b4d3e;
+  box-shadow: 0 0 6px rgba(27, 77, 62, 0.3);
+}
+
+/* BUTTON */
+.contact-form .btn {
+  background-color: #1b4d3e;
+  color: #fff;
+  border: none;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.contact-form .btn:hover {
+  background-color: #2d6b57;
+}
+
+/* ---------------------------------------- */
+/* FOOTER */
+/* ---------------------------------------- */
+.footer {
+  background: linear-gradient(90deg, #388E3C, #2E7D32);
+  color: white;
+  padding: 30px;
+  text-align: center;
+}
+
+.socials a {
+  color: white;
+  margin: 0 10px;
+  font-size: 22px;
+  transition: transform 0.3s;
+}
+
+.socials a:hover {
+  transform: scale(1.2);
+}
+
+/* ---------------------------------------- */
+/* ANIMATIONS */
+/* ---------------------------------------- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------------------------------------- */
+/* RESPONSIVE */
+/* ---------------------------------------- */
+@media (max-width: 768px) {
+  .contact-container {
+    flex-direction: column;
+    padding: 40px 30px;
+    text-align: center;
+  }
+
+  .contact-info {
+    text-align: center;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .input-group i {
+    left: 10px;
+  }
+}
+
+/* ---------------------------------------- */
+/* DESTINATIONS */
+/* ---------------------------------------- */
+
+/* ---------------------------------------- */
+/* DESTINATIONS (FIXED) */
+/* ---------------------------------------- */
+
+.section-title {
+  text-align: center;
+  font-family: "Playfair Display", serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1b4d3e;
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+
+.destination-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 60px 20px 80px 20px;
+  background: url("https://thumb.viva.id/vivaolret/1265x711/2022/07/11/62cb5a4d8f1de-terasering-soka-tabanan_olret.jpg")
+    center/cover no-repeat;
+}
+
+.destination-card {
+  background-color: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  text-align: center;
+  width: 230px;
+  padding: 20px 18px;
+  margin: 15px;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out, box-shadow 0.3s ease;
+}
+
+.destination-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.destination-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+}
+
+.destination-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 14px;
+}
+
+.destination-card h3 {
+  color: #388E3C;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.destination-card p {
+  color: #444;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+.destination-container {
+  display: flex;
+  flex-direction: column; /* supaya judul di atas, lalu kartu di bawahnya */
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 60px 20px 80px 20px;
+  background: url("https://thumb.viva.id/vivaolret/1265x711/2022/07/11/62cb5a4d8f1de-terasering-soka-tabanan_olret.jpg")
+    center/cover no-repeat;
+}
+
+.section-title {
+  color: #1b4d3e;
+  font-family: "Playfair Display", serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  background: none; /* pastikan transparan */
+}
+.destination-container {
+  display: flex;
+  flex-direction: column; /* supaya judul di atas */
+  align-items: center;
+  gap: 25px;
+  padding: 60px 20px 80px 20px;
+  background: url("https://lh4.googleusercontent.com/proxy/bOBTenwKAzUZf84mCrsmv9u7YQZE7v7kAncFEJCI9kn3KEr5HJjRfmNr91kPKLESWUTie9jTRt8ehnAm3CCMdy3xcufcnSxSWUOFqB_WTOk=s0-d")
+}
+
+.destination-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;     /* biar kartu berjajar dan turun ke bawah kalau layar kecil */
+  gap: 20px;
+  width: 100%;
+  max-width: 1100px;
+}
+/* ---------------------------------------- */
+/* ABOUT ANIMATION (UNTUK ABOUT BALI
+/* ---------------------------------------- */
+.about,
+.about-us {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.about.visible,
+.about-us.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* ---------------------------------------- */
+/* CONTACT ANIMATION */
+/* ---------------------------------------- */
+.contact {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.contact.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
